@@ -82,8 +82,8 @@ function declarationBetweenIndex(decl) {
  * Get the index of a declaration's value.
  *
  * Stylelint exposes this helper only as an internal module path. Importing it
- * directly breaks the CommonJS build, because Stylelint v17 ships it as ESM
- * only. Keep a local copy so the plugins work with Stylelint v16 and v17.
+ * directly is fragile because internal paths can change or be ESM-only, which
+ * breaks the CommonJS build. Keep a local copy for compatibility.
  *
  * @param {import('postcss').Declaration} decl
  * @returns {number}
