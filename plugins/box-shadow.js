@@ -1,5 +1,6 @@
 import stylelint from 'stylelint'
-import {declarationValueIndex, primitivesVariables} from './lib/utils.js'
+import {declarationValueIndex} from 'stylelint/lib/utils/nodeFieldIndices.mjs'
+import {primitivesVariables} from './lib/utils.js'
 
 const {
   createPlugin,

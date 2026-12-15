@@ -16,9 +16,10 @@ export default [
       },
     },
     settings: {
-      // `eslint-import-resolver-node` cannot resolve Stylelint v17, which only
-      // declares an `exports` map. Treat it as provided by the environment.
-      'import/core-modules': ['stylelint'],
+      'import/resolver': {
+        typescript: {},
+        node: {},
+      },
     },
     rules: {
       ...eslintPluginGithub.getFlatConfigs().recommended.rules,

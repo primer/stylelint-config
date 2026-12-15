@@ -1,5 +1,6 @@
 import stylelint from 'stylelint'
-import {declarationValueIndex, primitivesVariables, hasValidColor} from './lib/utils.js'
+import {declarationValueIndex} from 'stylelint/lib/utils/nodeFieldIndices.mjs'
+import {primitivesVariables, hasValidColor} from './lib/utils.js'
 import valueParser from 'postcss-value-parser'
 
 const {

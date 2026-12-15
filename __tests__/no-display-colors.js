@@ -1,13 +1,11 @@
 import path from 'path'
-import plugin, {messages, ruleName} from '../plugins/no-display-colors.js'
+import {messages, ruleName} from '../plugins/no-display-colors.js'
 import {fileURLToPath} from 'url'
-
-const plugins = [plugin]
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 testRule({
-  plugins,
+  plugins: ['./plugins/no-display-colors.js'],
   ruleName,
   config: [
     true,

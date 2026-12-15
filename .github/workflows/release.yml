@@ -40,11 +40,10 @@ jobs:
         id: changesets
         uses: changesets/action@v2
         with:
-          title: Release Tracking
+          github-token: ${{ secrets.GPR_AUTH_TOKEN_SHARED }}
+          pr-title: Release Tracking
           # This expects you to have a script called release which does a build for your packages and calls changeset publish
-          publish: npm run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GPR_AUTH_TOKEN_SHARED }}
+          publish-script: npm run release
 
   release-canary:
     name: Canary

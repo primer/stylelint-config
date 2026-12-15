@@ -1,9 +1,7 @@
-import plugin, {ruleName} from '../plugins/responsive-widths.js'
-
-const plugins = [plugin]
+import {ruleName} from '../plugins/responsive-widths.js'
 
 testRule({
-  plugins,
+  plugins: ['./plugins/responsive-widths.js'],
   customSyntax: 'postcss-scss',
   ruleName,
   config: [true],

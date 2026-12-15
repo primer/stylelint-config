@@ -1,5 +1,11 @@
 # Changelog
 
+## 13.6.1
+
+### Patch Changes
+
+- [#778](https://github.com/primer/stylelint-config/pull/778) [`4e94c60`](https://github.com/primer/stylelint-config/commit/4e94c602795f04c77568f07dfb0330f690b48af8) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update launch-editor to 2.14.2.
+
 ## 13.6.0
 
 ### Minor Changes
