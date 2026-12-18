@@ -1,6 +1,6 @@
 {
   "name": "@primer/stylelint-config",
-  "version": "13.3.2",
+  "version": "13.6.1",
   "description": "Sharable stylelint config used by GitHub's CSS",
   "author": "GitHub, Inc.",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "plugins/"
   ],
   "engines": {
-    "node": ">16.0.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "pretest": "npm run build",
@@ -47,33 +47,46 @@
     "postcss-styled-syntax": "^0.7.0",
     "postcss-value-parser": "^4.0.2",
     "string.prototype.matchall": "^4.0.2",
-    "stylelint": "^16.20.0",
+    "stylelint": "^18.0.0",
     "stylelint-browser-compat": "^1.0.0-beta.140",
-    "stylelint-config-standard": "^38.0.0",
-    "stylelint-scss": "^6.2.0",
+    "stylelint-config-standard": "^41.0.0",
+    "stylelint-scss": "^7.5.0",
     "stylelint-value-no-unknown-custom-properties": "^6.0.1"
   },
   "prettier": "@github/prettier-config",
   "devDependencies": {
-    "@changesets/changelog-github": "^0.5.0",
-    "@changesets/cli": "2.27.10",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "3.1.0",
     "@github/prettier-config": "^0.0.6",
-    "@primer/primitives": "^10.4.0",
-    "@rollup/plugin-commonjs": "^28.0.0",
+    "@primer/primitives": "^11.5.0",
+    "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
     "@typescript-eslint/parser": "^8.0.1",
     "dedent": "^1.5.3",
-    "eslint": "^8.57.1",
-    "eslint-plugin-github": "^5.0.1",
+    "eslint": "^10.7.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-github": "^6.0.0",
     "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-jest": "^28.2.0",
+    "eslint-plugin-jest": "^29.2.1",
     "eslint-plugin-prettier": "^5.1.3",
-    "jest": "^29.7.0",
-    "jest-preset-stylelint": "^7.0.0",
+    "globals": "^17.2.0",
+    "jest": "^30.2.0",
+    "jest-preset-stylelint": "^10.0.0",
     "prettier": "^3.2.5",
     "rimraf": "^6.0.1",
     "rollup": "^4.21.1"
+  },
+  "overrides": {
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "jest-preset-stylelint": {
+      "stylelint": "$stylelint"
+    }
   },
   "peerDependencies": {
     "@primer/primitives": "10.x || 11.x"

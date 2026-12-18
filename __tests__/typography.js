@@ -21,10 +21,6 @@ testRule({
     },
     // Font weights
     {
-      code: '.x { font-weight: var(--base-text-weight-semibold); }',
-      description: 'CSS > Accepts base font weight variables',
-    },
-    {
       code: '.x { font-weight: var(--text-title-weight-medium); }',
       description: 'CSS > Accepts functional font weight variables',
     },
@@ -49,6 +45,34 @@ testRule({
     },
   ],
   reject: [
+    // Base token warnings
+    {
+      code: '.x { font-weight: var(--base-text-weight-semibold); }',
+      unfixable: true,
+      message: messages.baseToken('var(--base-text-weight-semibold)'),
+      line: 1,
+      column: 19,
+      endColumn: 51,
+      description: 'CSS > Warns on base font weight variable',
+    },
+    {
+      code: '.x { font-size: var(--base-text-size-2xl); }',
+      unfixable: true,
+      message: messages.baseToken('var(--base-text-size-2xl)'),
+      line: 1,
+      column: 17,
+      endColumn: 42,
+      description: 'CSS > Warns on base font size variable',
+    },
+    {
+      code: '.x { line-height: var(--base-text-lineHeight-normal); }',
+      unfixable: true,
+      message: messages.baseToken('var(--base-text-lineHeight-normal)'),
+      line: 1,
+      column: 19,
+      endColumn: 53,
+      description: 'CSS > Warns on base line height variable',
+    },
     // Font sizes
     {
       code: '.x { font-size: 42px; }',
@@ -61,21 +85,21 @@ testRule({
     },
     {
       code: '.x { font-size: 40px; }',
-      fixed: '.x { font-size: var(--text-display-size); }',
-      message: messages.rejected('40px', {name: '--text-display-size'}),
+      fixed: '.x { font-size: var(--base-text-size-2xl); }',
+      message: messages.rejected('40px', {name: '--base-text-size-2xl'}),
       line: 1,
       column: 17,
       endColumn: 21,
-      description: "CSS > Replaces '40px' with 'var(--text-display-size)'.",
+      description: "CSS > Replaces '40px' with 'var(--base-text-size-2xl)'.",
     },
     {
       code: '.x { font-size: 2.5rem; }',
-      fixed: '.x { font-size: var(--text-display-size); }',
-      message: messages.rejected('2.5rem', {name: '--text-display-size'}),
+      fixed: '.x { font-size: var(--base-text-size-2xl); }',
+      message: messages.rejected('2.5rem', {name: '--base-text-size-2xl'}),
       line: 1,
       column: 17,
       endColumn: 23,
-      description: "CSS > Replaces '2.5rem' with 'var(--text-display-size)'.",
+      description: "CSS > Replaces '2.5rem' with 'var(--base-text-size-2xl)'.",
     },
     // Font weights
     {
@@ -153,21 +177,21 @@ testRule({
     },
     {
       code: '.x { line-height: 1.4; }',
-      fixed: '.x { line-height: var(--text-display-lineHeight); }',
-      message: messages.rejected('1.4', {name: '--text-display-lineHeight'}),
+      unfixable: true,
+      message: messages.rejected('1.4'),
       line: 1,
       column: 19,
       endColumn: 22,
-      description: "CSS > Replaces '1.4' line-height with 'var(--text-display-lineHeight)'.",
+      description: "CSS > Errors on '1.4' line-height (no exact match in primitives).",
     },
     {
       code: '.x { line-height: 1.5; }',
-      fixed: '.x { line-height: var(--text-body-lineHeight-large); }',
-      message: messages.rejected('1.5', {name: '--text-body-lineHeight-large'}),
+      fixed: '.x { line-height: var(--base-text-lineHeight-normal); }',
+      message: messages.rejected('1.5', {name: '--base-text-lineHeight-normal'}),
       line: 1,
       column: 19,
       endColumn: 22,
-      description: "CSS > Errors on '1.5' line-height and suggests '--text-body-lineHeight-large'.",
+      description: "CSS > Errors on '1.5' line-height and suggests '--base-text-lineHeight-normal'.",
     },
     // Font family
     {

@@ -1,5 +1,45 @@
 # Changelog
 
+## 13.6.1
+
+### Patch Changes
+
+- [#778](https://github.com/primer/stylelint-config/pull/778) [`4e94c60`](https://github.com/primer/stylelint-config/commit/4e94c602795f04c77568f07dfb0330f690b48af8) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update launch-editor to 2.14.2.
+
+## 13.6.0
+
+### Minor Changes
+
+- [#680](https://github.com/primer/stylelint-config/pull/680) [`b370a89`](https://github.com/primer/stylelint-config/commit/b370a89928694e896b0870f6b80aba885da0e73c) Thanks [@lukasoppermann](https://github.com/lukasoppermann)! - Allow functional size tokens (e.g. `--control-medium-paddingInline-condensed`) in the `primer/spacing` rule. Also add `unset` to the list of ignored keyword values.
+
+## 13.5.0
+
+### Minor Changes
+
+- [#669](https://github.com/primer/stylelint-config/pull/669) [`0f51988`](https://github.com/primer/stylelint-config/commit/0f519880049bf47abcad77144a51ffdccf31b717) Thanks [@lukasoppermann](https://github.com/lukasoppermann)! - Update `@primer/primitives` to v11.5.0
+  - Add warning when using `--borderRadius-default`, recommending `--borderRadius-medium`
+  - Add warning when using `--borderWidth-default`, recommending `--borderWidth-thin`
+  - Fix box-shadow matching to normalize `0px` to `0` for token comparison
+  - `2.5rem` font-size now auto-fixes to `var(--base-text-size-2xl)`
+
+## 13.4.2
+
+### Patch Changes
+
+- [#656](https://github.com/primer/stylelint-config/pull/656) [`6ea7735`](https://github.com/primer/stylelint-config/commit/6ea7735e21d2aa0fd9bab7f787f16b61e9ac4103) Thanks [@copilot-swe-agent](https://github.com/apps/copilot-swe-agent)! - Update @primer/primitives to version 11.4.0
+
+## 13.4.1
+
+### Patch Changes
+
+- [#647](https://github.com/primer/stylelint-config/pull/647) [`14b173d`](https://github.com/primer/stylelint-config/commit/14b173d96a4ec93918ba9fb3328d27b695918f68) Thanks [@copilot-swe-agent](https://github.com/apps/copilot-swe-agent)! - Update primer/primitives to version 11.3.0
+
+## 13.4.0
+
+### Minor Changes
+
+- [#640](https://github.com/primer/stylelint-config/pull/640) [`b352a6d`](https://github.com/primer/stylelint-config/commit/b352a6d26f02c34888f176df4fa9e5a7ed18caa3) Thanks [@jonrohan](https://github.com/jonrohan)! - Add support for composite border variables and update variable sources
+
 ## 13.3.2
 
 ### Patch Changes
@@ -74,7 +114,6 @@
 ### Patch Changes
 
 - [#479](https://github.com/primer/stylelint-config/pull/479) [`930e5f2`](https://github.com/primer/stylelint-config/commit/930e5f24bc01b7eebc07b085689314eea5f8e1c5) Thanks [@jonrohan](https://github.com/jonrohan)! - Stylelint fixes based on feedback:
-
   - `font-style` should allow keywords, `italic, normal`
   - border should allow `none` https://stylelint.io/user-guide/rules/declaration-property-value-disallowed-list
   - Update autofix in typography to always replace with the first suggestion
@@ -88,7 +127,6 @@
 - [#415](https://github.com/primer/stylelint-config/pull/415) [`86cf24f`](https://github.com/primer/stylelint-config/commit/86cf24f5c1f3f51b5085a5808a5406bc04e47b68) Thanks [@jonrohan](https://github.com/jonrohan)! - Deleting primer/utilities plugin
 
 - [#401](https://github.com/primer/stylelint-config/pull/401) [`0a7bc7e`](https://github.com/primer/stylelint-config/commit/0a7bc7eeaec4b6ea63cbc7bda150ea61a3b5d346) Thanks [@jonrohan](https://github.com/jonrohan)! - **BREAKING CHANGE:** Removing plugins from the config.
-
   - primer/new-color-vars-have-fallback
   - primer/no-deprecated-colors
   - primer/no-override
