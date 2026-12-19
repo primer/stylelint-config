@@ -72,7 +72,7 @@
 .marketplace-featured-grid,
 .marketplace-list-grid {
   display: grid;
-  gap: 1rem;
+  gap: var(--base-size-16);
 }
 
 .marketplace-featured-grid {
