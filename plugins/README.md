@@ -51,7 +51,7 @@ body {
 
 ## `primer/spacing`
 
-This [variable rule](#variable-rules) enforces the use of Primer [spacing variables](https://primer.style/css/support/spacing) in margin and padding CSS properties. See [the configuration](./spacing.js) for more info.
+This [variable rule](#variable-rules) enforces the use of Primer [spacing variables](https://primer.style/css/support/spacing) in margin, padding, gap, and inset CSS properties. See [the configuration](./spacing.js) for more info.
 
 ```scss
 ul {
