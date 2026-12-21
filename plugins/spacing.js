@@ -19,7 +19,7 @@ export const messages = ruleMessages(ruleName, {
 })
 
 // Props that we want to check
-const propList = ['padding', 'margin', 'top', 'right', 'bottom', 'left']
+const propList = ['padding', 'margin', 'top', 'right', 'bottom', 'left', 'gap', 'row-gap', 'column-gap', 'inset']
 // Values that we want to ignore
 const valueList = ['${']
 // Exact keyword values that we want to ignore (remain as-is, e.g. `padding: unset`)

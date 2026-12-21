@@ -33,7 +33,7 @@ Primer Stylelint Config extends the [stylelint-config-standard](https://github.c
 - [stylelint-scss](https://github.com/kristerkari/stylelint-scss): A collection of SCSS specific linting rules for stylelint
   - [scss/selector-no-redundant-nesting-selector](https://github.com/kristerkari/stylelint-scss/blob/master/src/rules/selector-no-redundant-nesting-selector/README.md): Disallow redundant nesting selectors (`&`).
 - [primer/colors](./plugins/#primercolors): Enforces the use of certain color variables.
-- [primer/spacing](./plugins/#primerspacing): Enforces the use of spacing variables for margin and padding.
+- [primer/spacing](./plugins/#primerspacing): Enforces the use of spacing variables for margin, padding, gap, and inset properties.
 - [primer/typography](./plugins/#primertypography): Enforces the use of typography variables for certain CSS properties.
 - [primer/borders](./plugins/#primerborders): Enforces the use of certain variables for border properties.
 - [primer/box-shadow](./plugins/#primerbox-shadow): Enforces the use of certain variables for `box-shadow`.
