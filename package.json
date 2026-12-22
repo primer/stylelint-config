@@ -73,7 +73,7 @@
     "jest-preset-stylelint": "^10.0.0",
     "prettier": "^3.2.5",
     "rimraf": "^6.0.1",
-    "rollup": "^4.21.1",
+    "rollup": "^5.0.4",
     "stylelint": "^18.0.0",
     "stylelint-config-standard": "^41.0.0"
   },
