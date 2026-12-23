@@ -12,6 +12,24 @@ import {createRequire} from 'node:module'
 
 const require = createRequire(import.meta.url)
 
+// The v2 plugin rejects Stylelint's standard rule options and is ESM-only.
+const browserCompatPlugin = {
+  ruleName: 'plugin/browser-compat',
+  rule: (primary, options, context) => {
+    if (options && typeof options === 'object' && !Array.isArray(options)) {
+      options = Object.fromEntries(
+        Object.entries(options).filter(
+          ([key]) => !['severity', 'message', 'url', 'reportDisables', 'disableFix'].includes(key),
+        ),
+      )
+    }
+    return async (root, result) => {
+      const {default: plugin} = await import('stylelint-browser-compat')
+      return plugin.rule(primary, options, context)(root, result)
+    }
+  },
+}
+
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard'],
@@ -19,7 +37,7 @@ export default {
   reportNeedlessDisables: true,
   plugins: [
     'stylelint-value-no-unknown-custom-properties',
-    'stylelint-browser-compat',
+    browserCompatPlugin,
     borders,
     boxShadow,
     colors,

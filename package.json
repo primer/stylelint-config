@@ -47,7 +47,7 @@
     "postcss-styled-syntax": "^0.7.0",
     "postcss-value-parser": "^4.0.2",
     "string.prototype.matchall": "^4.0.2",
-    "stylelint-browser-compat": "^1.0.0-beta.140",
+    "stylelint-browser-compat": "^2.1.1",
     "stylelint-scss": "^7.5.0",
     "stylelint-value-no-unknown-custom-properties": "^6.0.1"
   },
