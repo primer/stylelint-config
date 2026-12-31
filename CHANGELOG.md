@@ -1,5 +1,19 @@
 # Changelog
 
+## 14.0.0
+
+### Major Changes
+
+- [#771](https://github.com/primer/stylelint-config/pull/771) [`9930a7e`](https://github.com/primer/stylelint-config/commit/9930a7e1e51ec822d2df98d5c005795f0157a199) Thanks [@ybiquitous](https://github.com/ybiquitous)! - **BREAKING CHANGE:** Move `stylelint` (`^18.0.0`) and `stylelint-config-standard` (`^41.0.0`) to peer dependencies.
+
+### Minor Changes
+
+- [#771](https://github.com/primer/stylelint-config/pull/771) [`9930a7e`](https://github.com/primer/stylelint-config/commit/9930a7e1e51ec822d2df98d5c005795f0157a199) Thanks [@ybiquitous](https://github.com/ybiquitous)! - Adjust rule settings for SCSS and TypeScript files.
+  - Disable `at-rule-prelude-no-invalid` for `.scss` files.
+  - Disable `no-invalid-position-declaration` for `.tsx` files.
+
+- [#619](https://github.com/primer/stylelint-config/pull/619) [`f8561e0`](https://github.com/primer/stylelint-config/commit/f8561e032e530d33c6ba79abc03d988b4b2d9d0c) Thanks [@lukasoppermann](https://github.com/lukasoppermann)! - Allowing to test background and border without color, failing on scale colors
+
 ## 13.6.1
 
 ### Patch Changes
