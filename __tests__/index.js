@@ -1,5 +1,6 @@
 import {lint} from './utils/index.js'
 import stylelint from 'stylelint'
+import defaultConfig from '../index.js'
 
 const SAFE_SCSS_EXAMPLE = `
   .Component { float: left; }
@@ -48,6 +49,58 @@ describe('stylelint-config', () => {
       expect(data).not.toHaveResultsLength(0)
       expect(data).toHaveDeprecationsLength(0)
     })
+  })
+
+  it('reports browser compatibility issues with standard stylelint options', async () => {
+    const config = {
+      ...defaultConfig,
+      rules: {
+        ...defaultConfig.rules,
+        'plugin/browser-compat': [
+          true,
+          {
+            browserslist: ['ie 11'],
+            severity: 'warning',
+            message: 'Unsupported browser feature',
+            url: 'https://example.com/compat',
+            reportDisables: true,
+            disableFix: true,
+          },
+        ],
+      },
+    }
+    const result = await lint('.example { display: grid; }', config)
+    const warnings = result.results[0].warnings.filter(warning => warning.rule === 'plugin/browser-compat')
+    expect(result).not.toHaveErrored()
+    expect(result.results[0].invalidOptionWarnings).toHaveLength(0)
+    expect(warnings).toHaveLength(1)
+    expect(warnings[0]).toMatchObject({
+      severity: 'warning',
+      text: 'Unsupported browser feature (plugin/browser-compat)',
+      url: 'https://example.com/compat',
+    })
+
+    config.rules['plugin/browser-compat'][1].allow = {partialImplementation: true}
+    const allowed = await lint('.example { display: grid; }', config)
+    expect(allowed.results[0].warnings.filter(warning => warning.rule === 'plugin/browser-compat')).toHaveLength(0)
+  })
+
+  it('still rejects invalid browser compatibility options', async () => {
+    const config = {
+      ...defaultConfig,
+      rules: {...defaultConfig.rules, 'plugin/browser-compat': [true, {unexpected: true}]},
+    }
+    const result = await lint('.example { display: grid; }', config)
+    expect(result.results[0].invalidOptionWarnings).toHaveLength(1)
+  })
+
+  it('runs the compatibility rule through the CommonJS build', async () => {
+    const result = await stylelint.lint({
+      code: '.example { text-transform: uppercase; }',
+      configFile: './.stylelintrc.json',
+    })
+    expect(result).not.toHaveErrored()
+    expect(result.results[0].invalidOptionWarnings).toHaveLength(0)
   })
 
   it('resolves css files correctly', async () => {
